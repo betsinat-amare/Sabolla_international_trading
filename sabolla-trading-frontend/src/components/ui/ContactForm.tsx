@@ -72,7 +72,7 @@ const ContactForm: React.FC = () => {
       <button
         type="submit"
         disabled={status === 'submitting'}
-        className={`w-full py-3 px-4 border border-transparent rounded-md shadow-sm text-lg font-medium text-white transition duration-300 ${
+        className={`w-full py-3 px-4 border border-transparent rounded-md shadow-sm text-lg font-medium text-white bg-[#D4AF37] transition duration-300 ${
           status === 'submitting' 
             ? 'bg-gray-400 cursor-not-allowed' 
             : 'bg-corporate-gold hover:bg-corporate-gold/90 text-corporate-blue'

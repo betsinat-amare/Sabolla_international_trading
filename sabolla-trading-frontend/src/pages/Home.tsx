@@ -1,117 +1,119 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { CORE_CONTENT } from "../data/mockData";
-
+import PartnersShowcase from "../components/partners/PartnersShowcase";
 const fadeUp = {
   hidden: { opacity: 0, y: 40 },
   visible: { opacity: 1, y: 0 },
 };
 
 // Words used to render the animated tagline in the hero heading
-const taglineWords: string[] = [
-  "Compliant",
-  "Scalable",
-  "Secure",
-  "International",
-  "Trade",
-];
 
 const Home: React.FC = () => {
-  const { introDescription } = CORE_CONTENT;
 
   return (
     <div className="bg-slate-50">
 
       {/* ================= HERO ================= */}
-      <section className="relative min-h-[92vh] flex items-center justify-center text-white overflow-hidden">
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{
-            backgroundImage:
-              "url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1920&q=80')",
-          }}
-        />
-        <div className="absolute inset-0 bg-black/60" />
-        <div className="relative z-10 container mx-auto px-6 max-w-5xl text-center">
-          <motion.p 
-            initial="hidden"
-            animate="visible"
-            variants={fadeUp}
-            transition={{ duration: 0.6 }}
-            className="text-sm tracking-widest uppercase text-corporate-gold mb-6"
-          >
-            Sabolla International Trading PLC
-          </motion.p>
+<section className="relative min-h-[92vh] flex items-center justify-center text-[#D4AF37] overflow-hidden">
+  <div
+    className="absolute inset-0 bg-cover bg-center"
+    style={{
+      backgroundImage:
+        "url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1920&q=80')",
+    }}
+  />
+  <div className="absolute inset-0 bg-black/65" />
+  <div className="relative z-10 container mx-auto px-6 max-w-6xl text-center">
 
-          <h1 className="text-5xl md:text-7xl font-extrabold mb-8 leading-tight">
-            {taglineWords.map((word, index) => (
-              <motion.span
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.05 }}
-                className="inline-block mr-3"
-              >
-                {word}
-              </motion.span>
-            ))}
-          </h1>
+    <motion.p 
+      initial="hidden"
+      animate="visible"
+      variants={fadeUp}
+      transition={{ duration: 0.6 }}
+      className="text-sm tracking-widest uppercase text-corporate-gold mb-6"
+    >
+      SABOLLA INTERNATIONAL TRADING PLC
+    </motion.p>
 
-          <motion.p 
-            initial="hidden"
-            animate="visible"
-            variants={fadeUp}
-            transition={{ delay: 0.4 }}
-            className="text-lg text-gray-200 mb-10"
-          >
-            Your trusted partner for compliant, scalable, and secure international trade operations.
-          </motion.p>
+    <h1 className="text-5xl md:text-7xl font-extrabold mb-8 leading-tight">
+      <motion.span
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+      >
+        Your Gateway to Ethiopia’s Market
+      </motion.span>
+    </h1>
 
-          <motion.div 
-            initial="hidden"
-            animate="visible"
-            variants={fadeUp}
-            transition={{ delay: 0.6 }}
-            className="flex flex-col sm:flex-row gap-6 justify-center"
-          >
-            <Link 
-              to="/services"
-              className="bg-corporate-gold text-corporate-blue font-bold py-4 px-10 rounded-full hover:brightness-105 transition"
-            >
-              Explore Services
-            </Link>
-            <Link 
-              to="/contact"
-              className="border-2 border-[#D4AF37] py-4 px-10 rounded-full hover:bg-[#D4AF37] hover:text-corporate-blue transition"
-            >
-              Talk to an Expert
-            </Link>
-          </motion.div>
+    <motion.p 
+      initial="hidden"
+      animate="visible"
+      variants={fadeUp}
+      transition={{ delay: 0.3 }}
+      className="text-lg md:text-xl text-gray-200 mb-10 max-w-4xl mx-auto leading-relaxed"
+    >
+      SABOLLA INTERNATIONAL TRADING PLC connects international businesses with Ethiopia’s
+      growing market. With over 20 years of expertise in trade representation, we provide
+      comprehensive solutions including advisory services, market insights, sourcing,
+      import and export facilitation, and supply chain management.
+    </motion.p>
 
-          {/* Animated Stats */}
-          <div className="mt-14 grid grid-cols-2 md:grid-cols-4 gap-6">
-            {[
-              { value: "20+", label: "Years Experience" },
-              { value: "100+", label: "International Suppliers" },
-              { value: "150+", label: "Successful Shipments" },
-              { value: "50+", label: "Product Categories" },
-            ].map((stat, i) => (
-              <motion.div 
-                key={i}
-                initial="hidden"
-                animate="visible"
-                variants={fadeUp}
-                transition={{ delay: 0.8 + i * 0.1 }}
-                className="bg-white/10 backdrop-blur rounded-xl p-6 border border-white/20"
-              >
-                <div className="text-4xl font-extrabold text-white mb-2">{stat.value}</div>
-                <div className="text-xs uppercase tracking-widest text-gray-200">{stat.label}</div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
+    <motion.p 
+      initial="hidden"
+      animate="visible"
+      variants={fadeUp}
+      transition={{ delay: 0.5 }}
+      className="text-lg font-semibold text-corporate-gold mb-12"
+    >
+      Expert Support. Seamless Operations. Global Connections.
+    </motion.p>
+
+    <motion.div 
+      initial="hidden"
+      animate="visible"
+      variants={fadeUp}
+      transition={{ delay: 0.7 }}
+      className="flex flex-col sm:flex-row gap-6 justify-center"
+    >
+      <Link 
+        to="/services"
+        className="bg-corporate-gold text-corporate-blue font-bold py-4 px-12 rounded-full hover:scale-105 hover:shadow-xl transition"
+      >
+        Explore Our Services
+      </Link>
+
+      <Link 
+        to="/contact"
+        className="border-2 border-[#D4AF37] py-4 px-12 rounded-full hover:bg-white hover:text-corporate-blue transition"
+      >
+        Talk to an Expert
+      </Link>
+    </motion.div>
+
+    {/* ================= STATS ================= */}
+    <div className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-6">
+      {[
+        { value: "20+", label: "Years Experience" },
+        { value: "100+", label: "International Suppliers" },
+        { value: "150+", label: "Successful Shipments" },
+        { value: "50+", label: "Product Categories" },
+      ].map((stat, i) => (
+        <motion.div 
+          key={i}
+          initial="hidden"
+          animate="visible"
+          variants={fadeUp}
+          transition={{ delay: 0.9 + i * 0.1 }}
+          className="bg-white/10 backdrop-blur rounded-xl p-6 border border-white/20"
+        >
+          <div className="text-4xl font-extrabold text-white mb-2">{stat.value}</div>
+          <div className="text-xs uppercase tracking-widest text-gray-200">{stat.label}</div>
+        </motion.div>
+      ))}
+    </div>
+  </div>
+</section>
+
 
 {/* ================= INTRO ================= */}
 <section className="relative py-28 bg-white">
@@ -135,93 +137,71 @@ const Home: React.FC = () => {
       transition={{ delay: 0.2 }}
       className="text-lg text-gray-700 leading-relaxed"
     >
-      {introDescription}
+      SABOLLA INTERNATIONAL TRADING PLC is a trusted bridge between international suppliers
+      and Ethiopia’s rapidly growing marketplace. Our experienced trade professionals deliver
+      market entry strategies, regulatory guidance, product sourcing, logistics coordination,
+      and long-term partnership development to ensure business success in Ethiopia’s unique
+      trade environment.
     </motion.p>
   </div>
 </section>
 
-      {/* ================= WORLD MAP ================= */}
-      <section className="py-24 bg-white">
-        <div className="container mx-auto px-6 text-center max-w-6xl">
-          <h2 className="text-4xl font-bold text-[#0A1F44] mb-12">
-            Our Global Footprint
-          </h2>
+ {/* ================= WORLD MAP ================= */}
+<section className="py-24 bg-white">
+  <div className="container mx-auto px-6 text-center max-w-6xl">
+    <h2 className="text-4xl font-bold text-[#0A1F44] mb-12">
+      Our Global Footprint
+    </h2>
 
-          <div className="relative">
-            <motion.img
-              src="https://upload.wikimedia.org/wikipedia/commons/8/80/World_map_-_low_resolution.svg"
-              alt="World Map"
-              className="w-full"
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.8 }}
-            />
+    <div className="relative w-full">
+      <motion.img
+        src="https://upload.wikimedia.org/wikipedia/commons/8/80/World_map_-_low_resolution.svg"
+        alt="World Map"
+        className="w-full"
+        initial={{ opacity: 0, scale: 0.95 }}
+        whileInView={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.8 }}
+      />
 
-            {/* Ethiopia Pin */}
-            <div className="absolute top-[56%] left-[54%] w-5 h-5 bg-[#D4AF37] rounded-full shadow-lg animate-ping"></div>
-            <div className="absolute top-[56%] left-[54%] w-5 h-5 bg-[#D4AF37] rounded-full shadow-lg"></div>
-          </div>
+      {/* ✅ ACCURATE ETHIOPIA PIN */}
+      <div
+        className="absolute flex flex-col items-center"
+        style={{ top: "49%", left: "56%" }}
+      >
+        {/* Pulse Ring */}
+        <div className="absolute w-10 h-10 bg-[#D4AF37]/30 rounded-full animate-ping"></div>
 
-          <p className="mt-6 text-gray-700 text-lg">
-            Ethiopia is our operational hub — linking international suppliers to national markets.
-          </p>
-        </div>
-      </section>
+        {/* Solid Pin */}
+        <div className="relative w-4 h-4 bg-[#D4AF37] rounded-full shadow-xl border-2 border-white"></div>
 
-      {/* ================= PARTNERS ================= */}
+        {/* Label */}
+        <span className="mt-2 text-xs font-bold text-[#0A1F44] bg-white/90 px-3 py-1 rounded-full shadow">
+          Ethiopia
+        </span>
+      </div>
+    </div>
+
+    <p className="mt-8 text-gray-700 text-lg max-w-3xl mx-auto">
+      Ethiopia is our operational hub — linking international suppliers to national markets.
+    </p>
+  </div>
+</section>
+
+
+{/* ================= PARTNERS ================= */}
 <section className="relative py-28 bg-linear-to-b from-slate-100 to-white overflow-hidden">
-  {/* Decorative Blur */}
-  <div className="absolute -top-32 -left-32 w-96 h-96 bg-corporate-gold/10 blur-3xl rounded-full"></div>
-  <div className="absolute -bottom-32 -right-32 w-96 h-96 bg-corporate-blue/10 blur-3xl rounded-full"></div>
-
   <div className="relative container mx-auto px-6 max-w-7xl">
-    <motion.h2 
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.6 }}
-      className="text-4xl md:text-5xl font-extrabold text-center text-[#0A1F44] mb-6"
-    >
-      Our Trusted Global Partners
-    </motion.h2>
 
-    <p className="text-center text-gray-600 max-w-2xl mx-auto mb-14">
+    <h2 className="text-4xl md:text-5xl font-extrabold text-center text-[#0A1F44] mb-6">
+      Our Trusted Global Partners
+    </h2>
+
+    <p className="text-center text-gray-600 max-w-2xl mx-auto mb-16">
       We collaborate with globally recognized manufacturers and technology leaders to deliver premium solutions into Ethiopia.
     </p>
 
-    <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8">
-      {[
-        "ASI (Europe) Ltd.",
-        "Meraj International FZC",
-        "INDRA AVITECH GmbH",
-        "Rosenbauer",
-        "Moto-Truck GmbH",
-        "Leviathan Corporation",
-        "Unit Export Ltd.",
-        "Fire Safety Devices Pvt. Ltd.",
-        "RESQTEC",
-        "Jingshen International (HK) Ltd.",
-        "Yiwu Foreal Import and Export Co. Ltd.",
-        "Ethiopian Firms",
-      ].map((partner, i) => (
-        <motion.div
-          key={i}
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: i * 0.05 }}
-          whileHover={{ y: -6, scale: 1.04 }}
-          className="group relative bg-white rounded-2xl shadow-lg p-6 flex items-center justify-center text-center border border-slate-200 hover:border-corporate-gold transition"
-        >
-          {/* Hover Glow */}
-          <div className="absolute inset-0 rounded-2xl bg-linear-to-br from-corporate-gold/10 to-transparent opacity-0 group-hover:opacity-100 transition" />
+    <PartnersShowcase />
 
-          <span className="relative z-10 text-sm font-bold text-[#0A1F44] group-hover:text-corporate-blue transition">
-            {partner}
-          </span>
-        </motion.div>
-      ))}
-    </div>
   </div>
 </section>
 
